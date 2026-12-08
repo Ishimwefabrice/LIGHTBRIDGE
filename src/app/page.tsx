@@ -44,36 +44,67 @@ const helpWays = [
   },
 ];
 
+const realPhotos = [
+  {
+    src: "/photos/rwanda-community-1.jpg",
+    alt: "Volunteers packing donations together",
+    label: "Community help",
+  },
+  {
+    src: "/photos/hands-support-6.jpg",
+    alt: "Volunteers sorting donations for people in need",
+    label: "Hands that serve",
+  },
+  {
+    src: "/photos/community-care-5.jpg",
+    alt: "Volunteers serving food and supporting community",
+    label: "Care in action",
+  },
+  {
+    src: "/photos/kigali-city-4.jpg",
+    alt: "Kigali Rwanda city landscape",
+    label: "Kigali, Rwanda",
+  },
+  {
+    src: "/photos/rwanda-kids-3.jpg",
+    alt: "Children smiling outdoors",
+    label: "Hope for the next generation",
+  },
+  {
+    src: "/photos/rwanda-market-7.jpg",
+    alt: "Everyday community life",
+    label: "Our communities",
+  },
+];
+
 export default function Home() {
   return (
     <main className="lb-frame overflow-x-hidden">
       <SiteHeader />
 
-      {/* HERO */}
+      {/* HERO — real photo background */}
       <section className="relative min-h-[100svh] overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/brand/cover.jpg"
-            alt=""
+            src="/photos/kigali-city-4.jpg"
+            alt="Kigali, Rwanda"
             fill
             priority
-            className="object-cover object-center opacity-35"
+            className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(243,238,228,0.55)_0%,rgba(243,238,228,0.82)_48%,rgba(234,226,212,0.96)_100%)]" />
-          <div className="anim-pulse absolute -left-24 top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(201,162,39,0.28),transparent_70%)]" />
-          <div className="anim-pulse absolute -right-16 bottom-10 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(21,112,138,0.22),transparent_70%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(6,40,50,0.88)_0%,rgba(6,40,50,0.55)_48%,rgba(6,40,50,0.28)_100%)]" />
         </div>
 
-        <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-end gap-10 px-5 pb-16 pt-36 md:grid-cols-[1.05fr_0.95fr] md:items-center md:px-10 md:pb-24">
+        <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-end gap-10 px-5 pb-16 pt-36 md:grid-cols-[1.05fr_0.95fr] md:items-end md:px-10 md:pb-24">
           <div>
-            <p className="anim-rise text-xs font-semibold tracking-[0.34em] text-[var(--gold)]">
-              CHARITY FOUNDATION
+            <p className="anim-rise text-xs font-semibold tracking-[0.34em] text-[var(--gold-soft)]">
+              CHARITY FOUNDATION · KIGALI, RWANDA
             </p>
-            <h1 className="anim-rise-delay display mt-5 max-w-3xl text-[clamp(3.4rem,10vw,7.4rem)] text-[var(--teal)]">
+            <h1 className="anim-rise-delay display mt-5 max-w-3xl text-[clamp(3.4rem,10vw,7.4rem)] text-[#f7f2e9]">
               LIGHT
-              <span className="text-[var(--gold)]">BRIDGE</span>
+              <span className="text-[var(--gold-soft)]">BRIDGE</span>
             </h1>
-            <p className="anim-rise-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-[var(--teal)]/80 md:text-xl">
+            <p className="anim-rise-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-[#f7f2e9]/88 md:text-xl">
               A bridge of light connecting people who can help with people who
               need hope, dignity, and practical support.
             </p>
@@ -81,22 +112,32 @@ export default function Home() {
               <a href="#join" className="btn btn-primary">
                 Join / Volunteer
               </a>
-              <a href="#plan" className="btn btn-ghost">
-                Read the plan
+              <a
+                href="#impact"
+                className="btn border border-white/35 bg-white/10 text-[#f7f2e9] hover:bg-white/18"
+              >
+                See real stories in photos
               </a>
             </div>
           </div>
 
-          <div className="anim-drift relative mx-auto w-full max-w-md">
-            <div className="absolute -inset-6 rounded-[2rem] bg-[radial-gradient(circle_at_center,rgba(201,162,39,0.22),transparent_70%)] blur-2xl" />
+          <div className="anim-drift relative mx-auto w-full max-w-md overflow-hidden rounded-[1.4rem] shadow-[0_30px_80px_rgba(0,0,0,0.35)] ring-1 ring-white/20">
             <Image
-              src="/brand/logo-wow.jpg"
-              alt="LIGHTBRIDGE logo"
+              src="/photos/rwanda-community-1.jpg"
+              alt="People helping through community volunteering"
               width={900}
-              height={900}
-              className="relative w-full rounded-[1.4rem] shadow-[0_30px_80px_rgba(10,61,74,0.18)] ring-1 ring-[rgba(10,61,74,0.08)]"
+              height={1100}
+              className="h-[min(58vh,520px)] w-full object-cover"
               priority
             />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5">
+              <p className="text-xs tracking-[0.22em] text-[var(--gold-soft)]">
+                REAL PHOTO
+              </p>
+              <p className="mt-1 text-sm text-white/95">
+                Volunteers working together to help others
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -125,6 +166,41 @@ export default function Home() {
             </p>
           </div>
         </div>
+      </section>
+
+      {/* REAL PHOTOS */}
+      <section id="impact" className="section-pad">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs font-semibold tracking-[0.3em] text-[var(--gold)]">
+            REAL IMAGES · NOT AI
+          </p>
+          <h2 className="display mt-4 max-w-3xl text-[clamp(2.4rem,6vw,4.6rem)] text-[var(--teal)]">
+            Rwanda, community, and helping hands
+          </h2>
+          <p className="mt-5 max-w-2xl text-lg text-[var(--teal)]/80">
+            These are real photographs — community care, volunteering, and
+            Kigali — used to show the heart of LIGHTBRIDGE.
+          </p>
+
+          <div className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
+            {realPhotos.map((photo) => (
+              <figure key={photo.src} className="mb-5 break-inside-avoid">
+                <div className="overflow-hidden rounded-[1rem] ring-1 ring-[rgba(10,61,74,0.1)]">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={900}
+                    height={700}
+                    className="h-auto w-full object-cover transition duration-500 hover:scale-[1.02]"
+                  />
+                </div>
+                <figcaption className="mt-2 text-sm tracking-wide text-[var(--teal)]/70">
+                  {photo.label}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          </div>
       </section>
 
       <div className="hairline mx-auto max-w-5xl" />
@@ -165,8 +241,15 @@ export default function Home() {
 
       {/* HELP */}
       <section id="help" className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,var(--teal-deep),var(--teal)_55%,#0f5b6d)]" />
-        <div className="absolute inset-0 opacity-30 [background:radial-gradient(circle_at_20%_20%,rgba(230,197,106,0.35),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(255,255,255,0.12),transparent_35%)]" />
+        <div className="absolute inset-0">
+          <Image
+            src="/photos/hands-support-6.jpg"
+            alt="Volunteers helping"
+            fill
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(6,40,50,0.92),rgba(10,61,74,0.86)_55%,rgba(15,91,109,0.8))]" />
+        </div>
         <div className="section-pad relative">
           <div className="mx-auto max-w-7xl">
             <p className="text-xs font-semibold tracking-[0.3em] text-[var(--gold-soft)]">
